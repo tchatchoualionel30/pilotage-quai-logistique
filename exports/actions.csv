@@ -1,0 +1,16 @@
+﻿commande,jour,creneau,sla,site,lignes,quai,dernier_statut,dernier_scan,premier_depart,ponctuel,jour_depart,due,reste,retard,action,responsable
+OT1901,2026-12-21,Matin,2026-12-21T07:00:00,Cergy,5,Q1,Affectée,2026-12-21T04:30:00,,,,1,5,5,Préparer,Équipe de préparation
+OT1905,2026-12-21,Matin,2026-12-21T07:00:00,Cergy,5,Q1,Affectée,2026-12-21T04:30:00,,,,1,5,5,Préparer,Équipe de préparation
+OT1909,2026-12-21,Matin,2026-12-21T07:00:00,Cergy,5,Q1,Affectée,2026-12-21T04:30:00,,,,1,5,5,Préparer,Équipe de préparation
+OT1913,2026-12-21,Matin,2026-12-21T07:00:00,Cergy,5,Q1,Préparée,2026-12-21T06:20:00,,,,1,0,0,Charger,Chef de quai
+OT1902,2026-12-21,Matin,2026-12-21T07:10:00,Osny,4,Q2,Affectée,2026-12-21T04:40:00,,,,1,4,4,Préparer,Équipe de préparation
+OT1906,2026-12-21,Matin,2026-12-21T07:10:00,Osny,4,Q2,Affectée,2026-12-21T04:40:00,,,,1,4,4,Préparer,Équipe de préparation
+OT1903,2026-12-21,Matin,2026-12-21T07:20:00,Cergy,5,Q3,Affectée,2026-12-21T04:50:00,,,,1,5,5,Préparer,Équipe de préparation
+OT1907,2026-12-21,Matin,2026-12-21T07:20:00,Cergy,5,Q3,Affectée,2026-12-21T04:50:00,,,,1,5,5,Préparer,Équipe de préparation
+OT1911,2026-12-21,Matin,2026-12-21T07:20:00,Cergy,7,Q3,Préparée,2026-12-21T06:40:00,,,,1,0,0,Charger,Chef de quai
+OT1904,2026-12-21,Matin,2026-12-21T07:30:00,Osny,4,Q4,Affectée,2026-12-21T05:00:00,,,,1,4,4,Préparer,Équipe de préparation
+OT1912,2026-12-21,Matin,2026-12-21T07:30:00,Osny,11,Q4,Préparée,2026-12-21T06:50:00,,,,1,0,0,Charger,Chef de quai
+OT1917,2026-12-21,Matin,2026-12-21T09:00:00,Cergy,7,Q1,Affectée,2026-12-21T06:30:00,,,,0,7,0,Préparer,Équipe de préparation
+OT1914,2026-12-21,Matin,2026-12-21T09:10:00,Osny,4,Q2,Affectée,2026-12-21T06:40:00,,,,0,4,0,Préparer,Équipe de préparation
+OT1915,2026-12-21,Matin,2026-12-21T09:20:00,Cergy,7,Q3,Affectée,2026-12-21T06:50:00,,,,0,7,0,Préparer,Équipe de préparation
+OT1916,2026-12-21,Matin,2026-12-21T09:30:00,Osny,4,Q4,Affectée,2026-12-21T07:00:00,,,,0,4,0,Préparer,Équipe de préparation

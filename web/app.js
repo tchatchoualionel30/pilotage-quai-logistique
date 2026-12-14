@@ -1,0 +1,24 @@
+const state={site:'Deux sites',wave:'Tous',heures:'2',quai:'Tous',sim:'Cergy'};
+const today='2026-12-21';
+function draw(){
+ const selected=r=>state.site==='Deux sites'||r.site===state.site;
+ const rows=D.days.filter(r=>selected(r)&&r.date===today);
+ const tasks=D.actions.filter(x=>selected(x)&&(state.wave==='Tous'||x.action===state.wave)&&(state.quai==='Tous'||x.quai===state.quai));
+ const count=k=>sum(rows,k);
+ const hours=count('heures_realisees'), ontime=count('ponctuelles'), sent=count('expediees');
+ const kpi=kpis(['Lignes en retard',count('retard'),'Préparation échue'],['Départs à l’heure',pct(ontime,sent),ontime+' sur '+sent+' départs'],['Commandes dues',count('dues'),'Non expédiées'],['Productivité',hours?fmt(count('preparees')/hours,1):'N/D','Lignes préparées par heure'],['Capacité restante',count('capacite'),fmt(count('heures_restantes'))+' h disponibles']);
+ exported=tasks;
+ $('filters').innerHTML=select('site','Entrepôt',['Deux sites','Cergy','Osny'])+(page===1?select('wave','Action',['Tous','Préparer','Charger'])+select('quai','Quai',['Tous',...uniq(D.actions,'quai')]):'')+'<div class="grow">'+(page===1&&tasks.length?btn('Exporter les commandes',"download('brief-quai',exported)",'primary'):btn('Voir la liste','go(1)','primary'))+'</div>';
+ if(page===0){
+ let groups=uniq(D.actions.filter(selected),'quai').map(q=>{const a=D.actions.filter(x=>x.quai===q&&selected(x));return[q,sum(a,'retard'),sum(a,'reste'),sum(a,'due'),a[0].site]}).sort((a,b)=>b[1]-a[1]);
+ let site=rows.slice().sort((x,y)=>y.retard-x.retard)[0];
+ $('view').innerHTML=kpi+notice('<b>'+site.site+' en priorité.</b> '+site.retard+' lignes de préparation en retard. Tester 2 heures de renfort à '+fmt(site.cadence,1)+' lignes par heure.',btn('Simuler le renfort',"state.sim='"+site.site+"';go(2)"))+
+ grid(box('Vagues à débloquer','Les lignes en retard sont incluses dans le reste à préparer.',table(['Quai','Site','Retard','Reste','Commandes dues'],groups.map(([q,l,t,n,s])=>[btn(q,"state.quai='"+q+"';state.wave='Tous';go(1)",'link'),s,tag(l+' lignes',l?'alert':''),t,n]))+'<div class="tools">'+tag(count('restantes')+' lignes à préparer')+tag(count('preparees')+' lignes préparées','ok')+'</div>'),box('Capacité par équipe','Capacité restante face aux lignes à préparer, en régime courant.',rows.map(x=>'<h3>'+x.site+' / '+x.equipe+'</h3>'+bar('À préparer',x.restantes,Math.max(x.restantes,x.capacite),x.restantes,'#ca6534')+bar('Capacité',x.capacite,Math.max(x.restantes,x.capacite),x.capacite)).join('')))+box('Historique des équipes','Cadence médiane calculée sur les journées antérieures du même site et du même créneau.',table(['Date','Site','Créneau','Préparées','Heures','Cadence de référence','Ponctualité'],D.days.filter(selected).slice().reverse().map(x=>[x.date,x.site,x.equipe,x.preparees,fmt(x.heures_realisees,2),fmt(x.cadence,1),pct(x.ponctuelles,x.expediees)])));
+ }else if(page===1){
+ $('view').innerHTML=notice('<b>'+tasks.length+' commandes sélectionnées.</b> '+sum(tasks,'due')+' dues à 8 h et '+sum(tasks,'retard')+' lignes de préparation en retard.',btn('Effacer les filtres',"state.site='Deux sites';state.wave=state.quai='Tous';render()"))+box('Priorités du matin','Les dernières commandes de la liste peuvent encore partir à l’heure.',table(['Commande','Site','Quai','Échéance','Reste','Statut','Action','Responsable'],tasks.map(x=>[x.commande,x.site,x.quai,x.sla.slice(11,16),x.reste,tag(x.due?'Échue':'À venir',x.due?'alert':'ok'),x.action,x.responsable])));
+ }else{
+ const site=state.site==='Deux sites'?state.sim:state.site;
+ const a=rows.find(x=>x.site===site), extra=Number(state.heures),left=Math.max(0,a.retard-Math.floor(extra*a.cadence)),c=D.control;
+ $('view').innerHTML=grid(box('Simuler une réaffectation','Les heures déplacées sont dédiées au retard. Elles ne s’ajoutent pas au planning courant.', '<div class="tools">'+(state.site==='Deux sites'?select('sim','Site renforcé',['Cergy','Osny']):tag(site))+select('heures','Heures réaffectées',['0','0.5','1','1.5','2','2.5','3','4'])+'</div><div class="big">'+left+' lignes</div><p>restent à arbitrer à '+fmt(a.cadence,1)+' lignes par heure.</p>'+bar('Absorbées',a.retard-left,a.retard,a.retard-left)+bar('En attente',left,a.retard,left,'#ca6534')+'<p class="small">Vérifier la disponibilité chez le donneur avant validation.</p>'),box('Rapprochement des scans','Contrôle global des deux sites sur 21 jours.',table(['Catégorie','Scans'],[['Bruts',fmt(c.brut)],['Acceptés',fmt(c.acceptes)],['Doublons',fmt(c.doublons)],['Autres rejets',fmt(c.autres)]])+'<div class="tools">'+tag(c.brut===c.acceptes+c.doublons+c.autres?'Total réconcilié':'Écart à examiner','ok')+'</div>'))+box('Journal des anomalies','Les scans bloqués restent hors du calcul.',table(['Identifiant','Commande','Quai','Horodatage','Motif'],D.issues.map(x=>[x.event_id,x.commande,x.quai,x.ts.replace('T',' '),x.motif])));
+ }
+}

@@ -1,0 +1,4 @@
+﻿event_id,commande,ts,statut,quai,motif
+S-99,OT-000,2026-12-01T06:20:00,Préparée,Q1,Commande absente
+S00001,OT0001,2026-12-01T04:30:00,Affectée,Q1,Doublon
+S-98,OT0001,invalide,Préparée,Q1,Horodatage invalide
